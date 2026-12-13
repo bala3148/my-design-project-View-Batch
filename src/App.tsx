@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 
-const assetPathPrefix = "/assets";
+const assetPathPrefix = `${import.meta.env.BASE_URL}assets`;
 const imgRulesApiIcon = `${assetPathPrefix}/91ec4.svg`;
 const imgAnalyzerIcon = `${assetPathPrefix}/ffcc9.svg`;
 const imgGroup12713 = `${assetPathPrefix}/cb4ba.svg`;
