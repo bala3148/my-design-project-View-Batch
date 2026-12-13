@@ -248,6 +248,7 @@ function Checkbox({
 }
 
 function BatchView({ onBack }: { onBack: () => void }) {
+  const [selectedRows, setSelectedRows] = useState<Set<number>>(new Set());
   const batchHeaders = ["Policy ID", "Street Name", "Policy Type", "Reason", "Action", "User", "Created On", "Published On"];
   const batchRows = [
     ["B103856", "Wilson Boulevard", "No Parking", "No Parking", "Addition", "Hari", "2026-09-07", "N/A"],
@@ -302,13 +303,18 @@ function BatchView({ onBack }: { onBack: () => void }) {
             </thead>
             <tbody>
               {batchRows.map((row, rowIndex) => (
-                <tr key={rowIndex} className={`h-[58px] ${rowIndex === 0 ? "bg-[#217f9c]/[0.18]" : rowIndex === 1 ? "bg-[#f9fafb]" : "bg-white"}`}>
+                <tr key={rowIndex} className={`h-[58px] ${selectedRows.has(rowIndex) ? "bg-[#217f9c]/[0.18]" : rowIndex % 2 === 1 ? "bg-[#f9fafb]" : "bg-white"}`}>
                   <td className="border-b border-r border-[#f3f4f6] px-5">
-                    {rowIndex === 0 ? (
-                      <span className="block size-[20px] rounded-[6px] bg-[#0c7da6] border border-[#0c7da6] text-white text-center text-[12px]">✓</span>
-                    ) : (
-                      <span className="block size-[20px] rounded-[6px] border border-[#d1d5db] bg-white" />
-                    )}
+                    <Checkbox
+                      checked={selectedRows.has(rowIndex)}
+                      onChange={() => setSelectedRows((previous) => {
+                        const next = new Set(previous);
+                        if (next.has(rowIndex)) next.delete(rowIndex);
+                        else next.add(rowIndex);
+                        return next;
+                      })}
+                      label={`Select batch row ${rowIndex + 1} (${row[0]})`}
+                    />
                   </td>
                   {row.map((cell, index) => (
                     <td key={index} className="border-b border-r border-[#f3f4f6] px-5 font-['Roboto'] text-[14px] text-[#374151]">{cell}</td>
