@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Chevron Left">
+<rect width="24" height="24" fill="white" style="mix-blend-mode:multiply"/>
+<mask id="mask0_0_768" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="8" y="5" width="8" height="13">
+<path id="Vector" d="M10.5602 12L15.1202 7.55997C15.3602 7.19997 15.3602 6.59997 15.1202 6.23997C14.7602 5.87997 14.1602 5.87997 13.8002 6.23997L8.76023 11.28C8.40023 11.64 8.40023 12.24 8.76023 12.6L13.8002 17.64C14.1602 18 14.7602 18 15.1202 17.64C15.4802 17.28 15.4802 16.68 15.1202 16.32L10.5602 12Z" fill="#121619"/>
+</mask>
+<g mask="url(#mask0_0_768)">
+<path id="Color" d="M24 0H0V24H24V0Z" fill="#747984"/>
+</g>
+</g>
+</svg>

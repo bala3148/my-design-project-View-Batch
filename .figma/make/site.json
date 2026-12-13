@@ -1,0 +1,10 @@
+{
+  "description": "Streamline policy management with a user-friendly interface that enables bulk actions, efficient editing, and seamless exporting for enhanced productivity.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
