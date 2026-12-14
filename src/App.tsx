@@ -255,6 +255,7 @@ function BatchView({ onBack }: { onBack: () => void }) {
     ["B103856", "Key Boulevard", "No Parking", "No Parking", "Addition", "Hari", "2026-09-07", "N/A"],
     ["B103856", "North Lynn Street", "No Parking", "No Parking", "Addition", "Hari", "2026-09-07", "N/A"],
   ];
+  const selectedCount = selectedRows.size;
 
   return (
     <main className="bg-[#f9fafb] flex-1 flex flex-col p-[24px]">
@@ -278,8 +279,20 @@ function BatchView({ onBack }: { onBack: () => void }) {
               Columns
               <img src={imgChevronDownMinor} alt="" width={14} height={14} />
             </button>
-            <button aria-label="Refresh table" className="size-[36px] rounded-[6px] border border-[#e8eaed] bg-[#f3f4f6] flex items-center justify-center">
-              <img src={imgRefreshCcw01} alt="" width={20} height={20} />
+            <button
+              aria-label={selectedCount > 0 ? "Reset table selection" : "Refresh table"}
+              onClick={() => setSelectedRows(new Set())}
+              className="size-[36px] rounded-[6px] border border-[#e8eaed] bg-[#f3f4f6] flex items-center justify-center"
+            >
+              {selectedCount > 0 ? (
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <path d="M3.25 6.5A6.5 6.5 0 1 1 2.5 10" stroke="#111827" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M3.25 2.75V6.5H7" stroke="#111827" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M9 5.75V9L11.25 10.25" stroke="#111827" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              ) : (
+                <img src={imgRefreshCcw01} alt="" width={20} height={20} />
+              )}
             </button>
           </div>
         </div>
