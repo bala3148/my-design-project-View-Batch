@@ -586,7 +586,8 @@ export default function App() {
           </div>
         </div>
         <div className="flex flex-col gap-1 items-center px-2 py-1 w-full">
-          <div className="flex flex-col gap-[4px] h-[66px] items-center justify-center px-[8px] py-[4px] w-[72px]">
+          <div aria-current="page" className="relative flex flex-col gap-[4px] h-[66px] items-center justify-center px-[8px] py-[4px] w-[72px] bg-[#454650]">
+            <span aria-hidden="true" className="absolute left-0 top-0 h-full w-[4px] bg-[#FF003B]" />
             <div className="flex flex-col h-[44px] items-center justify-center p-[4px] w-[44px]">
               <div className="h-[36px] relative shrink-0 w-[36px]">
                 <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup12713} />
@@ -649,7 +650,7 @@ export default function App() {
       <div className="absolute left-[72px] right-0 top-[76px] bottom-0 min-w-0 flex flex-col">
         {/* Page Content */}
         {screen === "batch" ? (
-          <BatchView onBack={() => setScreen("selected")} />
+          <BatchView onBack={resetTableSelection} />
         ) : (
         <main className="bg-[#f9fafb] flex-1 flex flex-col p-[24px]">
           <div className="bg-white border border-[#e8eaed] flex flex-col flex-1 overflow-hidden rounded-[16px] shadow-[0px_1px_3px_0px_rgba(23,23,28,0.1),0px_1px_2px_0px_rgba(23,23,28,0.06)]">
